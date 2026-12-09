@@ -1,5 +1,7 @@
 # Govind AI Recruitment Agent | Explainable Resume Matching & Boolean Sourcing
 
+[Explore the public project directory](https://github.com/Govind-Singh999/AgentForge-AI/blob/main/PORTFOLIO.md)
+
 **GOVIND AI LABS — Govind Singh Kushwah**
 
 An original, offline recruitment workflow prototype for IT staffing, human-reviewed skill evidence and Boolean sourcing. Python 3.10+, standard library only; no paid API, no scraping and no external actions.
@@ -49,3 +51,7 @@ License files reviewed 2026-12-09. These projects were evaluated as potential fu
 Reproduce the tests, propose a focused improvement, and add synthetic fixtures. Do not submit real resumes, personal information, credentials or employer data. See LICENSE for this project's original code.
 
 **Search focus:** AI recruitment agent, recruitment automation, resume matching, Boolean search, talent sourcing, skill gap analysis, human-in-the-loop, Python, local AI. Agentic AI and ATS integration are roadmap topics.
+
+## Related work
+
+IT staffing workflow automation, human-reviewed technical skill evidence and Boolean search generation. No automated hiring decisions, live sourcing or autonomous execution. Explore related prototypes in the [GOVIND AI LABS portfolio](https://github.com/Govind-Singh999/AgentForge-AI/blob/main/PORTFOLIO.md).
