@@ -71,3 +71,15 @@ python -m unittest discover -s tests -v
 ```
 
 Research context: [OpenCATS](https://github.com/opencats/OpenCATS), [OpenATS](https://github.com/academy-ux/openats), and [Applicant Tracking System](https://github.com/techrivers/Applicant-Tracking-System) were identified in public ATS research. This feature independently implements generic aggregate funnel metrics; no upstream source, assets or data are copied, bundled or required. Existing MIT license covers the original contribution, not third-party projects. Locally verified with 17 tests and a two-case synthetic CLI demonstration.
+
+
+## Skill taxonomy audit
+
+Independent offline vocabulary quality utility. Normalizes Unicode and case, handles explicit aliases, rejects ambiguous mappings, and reports aggregate coverage and unknown labels. Use fictional skill labels only; this does not extract skills from resumes, score individuals, infer equivalences or guarantee de-identification. Unknown labels are echoed in normalized form. No external dependencies.
+
+```sh
+python skill_taxonomy.py examples/skill-labels.json
+python -m unittest discover -s tests -v
+```
+
+Research context: [skillmap](https://github.com/ganeshmshetty/skillmap) (no verified license) and [jobresqa-benchmark](https://github.com/Avature/jobresqa-benchmark) (license unresolved). These are high-level research references from the public discovery register only; no upstream code, taxonomy, data or assets were copied or required. Original contribution uses the existing MIT license. Sixteen local unit tests passed; example coverage is 4 of 5 fictional labels, not a hiring accuracy metric.
