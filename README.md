@@ -55,3 +55,7 @@ Reproduce the tests, propose a focused improvement, and add synthetic fixtures. 
 ## Related work
 
 IT staffing workflow automation, human-reviewed technical skill evidence and Boolean search generation. No automated hiring decisions, live sourcing or autonomous execution. Explore related prototypes in the [GOVIND AI LABS portfolio](https://github.com/Govind-Singh999/AgentForge-AI/blob/main/PORTFOLIO.md).
+
+## Contribution workflow
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for focused improvements and reproducible synthetic regression tests.
