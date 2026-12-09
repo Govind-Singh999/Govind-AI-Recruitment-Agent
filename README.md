@@ -59,3 +59,15 @@ IT staffing workflow automation, human-reviewed technical skill evidence and Boo
 ## Contribution workflow
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for focused improvements and reproducible synthetic regression tests.
+
+
+## Recruitment funnel metrics
+
+Independent, offline, standard-library reporting of aggregate recruitment workflow events. Calculates reached/current stage totals, conversions from applied, and median elapsed hours. Strict sequential stages and timezone-aware timestamps; closed and withdrawn are terminal. Only synthetic case IDs and a fixed schema are accepted. Output does not expose individual case IDs; this is not a de-identification guarantee, candidate ranking, or live ATS integration. Synthetic event logs only.
+
+```sh
+python funnel_metrics.py examples/funnel-events.json
+python -m unittest discover -s tests -v
+```
+
+Research context: [OpenCATS](https://github.com/opencats/OpenCATS), [OpenATS](https://github.com/academy-ux/openats), and [Applicant Tracking System](https://github.com/techrivers/Applicant-Tracking-System) were identified in public ATS research. This feature independently implements generic aggregate funnel metrics; no upstream source, assets or data are copied, bundled or required. Existing MIT license covers the original contribution, not third-party projects. Locally verified with 17 tests and a two-case synthetic CLI demonstration.
