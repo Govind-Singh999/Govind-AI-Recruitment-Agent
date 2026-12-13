@@ -46,3 +46,15 @@ class Tests(unittest.TestCase):
         text = 'Java experience but no AWS experience.'
         self.assertTrue(evidence(text,'java'))
         self.assertFalse(evidence(text,'aws'))
+
+    def test_trailing_negation_only_applies_to_the_matching_mention(self):
+        for text, expected in (
+            ('AWS was not used.', False),
+            ('Amazon Web Services was not used.', False),
+            ('AWS was used.', True),
+            ('Java was not used but AWS was used.', True),
+            ('AWS was not used. Later, I deployed on AWS.', True),
+            ('AWS was not used and Java was used.', False),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(evidence(text, 'aws'), expected)

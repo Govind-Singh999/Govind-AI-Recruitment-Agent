@@ -17,6 +17,7 @@ ALIASES = {
 
 CLAUSE = re.compile(r'[;!?\n]|(?<=\.)\s+|\b(?:but|however|yet|whereas)\b', re.I)
 NEGATION = re.compile(r'\b(?:no|without|lack(?:s|ing)?|never used|not familiar with)\b', re.I)
+TRAILING_NEGATION = re.compile(r'\s+was\s+not\s+used\b')
 
 def normalize(text):
     if not isinstance(text, str):
@@ -26,9 +27,12 @@ def normalize(text):
 
 def evidence(text, skill):
     text = normalize(text)
-    return any(re.search(r'(?<![\w+#])'+re.escape(a)+r'(?![\w+#])', clause)
-               for clause in CLAUSE.split(text) if not NEGATION.search(clause)
-               for a in ALIASES[skill])
+    return any(
+        not TRAILING_NEGATION.match(clause, match.end())
+        for clause in CLAUSE.split(text) if not NEGATION.search(clause)
+        for alias in ALIASES[skill]
+        for match in re.finditer(r'(?<![\w+#])' + re.escape(alias) + r'(?![\w+#])', clause)
+    )
 
 
 def job_plan(job):
